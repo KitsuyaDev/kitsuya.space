@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,313 +14,212 @@
     <meta name="twitter:title" content="~ kitsuya.dev ~">
     <meta name="twitter:description" content="Kitsuya's personal website and portfolio.">
     <meta name="twitter:image" content="https://cdn.modrinth.com/data/1pGHhzz2/ffc308a879d380f938987cd4e14f6d9b4e54b677_96.webp">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inconsolata:wght@400;700&display=swap" rel="stylesheet">
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              pixel: ['"Press Start 2P"', 'cursive'],
-              retro: ['"VT323"', 'monospace'],
-              mono: ['"Inconsolata"', 'monospace'],
-            },
-            colors: {
-                sakura: {
-                    200: '#ffd1dc',
-                    300: '#ffb7c5',
-                    400: '#ff8da1',
-                    500: '#ff6b8b',
-                }
-            }
-          }
-        }
-      }
-    </script>
-    <style>
-        :root {
-            --bg-color: #050204;
-            --text-color: #fff0f3;
-            --sakura-main: #ffb7c5;
-            --border-color: rgba(255, 183, 197, 0.12);
-            --panel-bg: rgba(8, 3, 6, 0.88);
-            --glow-color: rgba(255, 183, 197, 0.1);
-            --panel-glow: 0 0 30px rgba(255, 183, 197, 0.03);
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: 'Inconsolata', monospace;
-            image-rendering: auto;
-            overflow-x: hidden;
-            min-height: 100vh;
-            position: relative;
-            margin: 0;
-        }
-
-        /* Captivating Background Stack */
-        .bg-system {
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            pointer-events: none;
-            overflow: hidden;
-            background: radial-gradient(circle at 50% 50%, #0d060a 0%, #050204 100%);
-        }
-
-        .nebula-core {
-            position: absolute;
-            inset: -30%;
-            filter: blur(140px) contrast(1.1);
-            opacity: 0.15;
-            mix-blend-mode: screen;
-        }
-
-        .nebula-blob {
-            position: absolute;
-            border-radius: 50%;
-            animation: nebula-float 50s infinite alternate ease-in-out;
-        }
-
-        @keyframes nebula-float {
-            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
-            50% { transform: translate(8%, 12%) scale(1.15) rotate(15deg); }
-            100% { transform: translate(-10%, 5%) scale(0.9) rotate(-10deg); }
-        }
-
-        /* Sakura Canvas */
-        #sakura-canvas {
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-            opacity: 0.5;
-        }
-
-        .grid-layer {
-            position: fixed;
-            inset: -30%;
-            background-image: 
-                linear-gradient(var(--border-color) 1px, transparent 1px),
-                linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
-            background-size: 100px 100px;
-            z-index: -1;
-            opacity: 0.12;
-            mask-image: radial-gradient(circle at center, black, transparent 95%);
-            transition: transform 0.5s ease-out;
-        }
-
-        /* CRT Scanline Effect */
-        .scanlines {
-            position: fixed;
-            inset: 0;
-            z-index: 1000;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.03) 50%);
-            background-size: 100% 4px;
-            pointer-events: none;
-            opacity: 0.2;
-        }
-
-        .dimden-panel {
-            background: var(--panel-bg);
-            border: 2px solid var(--border-color);
-            backdrop-filter: blur(30px);
-            -webkit-backdrop-filter: blur(30px);
-            position: relative;
-            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-            box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.6), var(--panel-glow);
-            border-radius: 0;
-        }
-
-        /* Static Texture Noise */
-        .dimden-panel::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-            opacity: 0.03;
-            mix-blend-mode: overlay;
-            pointer-events: none;
-            z-index: 1;
-            border-radius: inherit;
-        }
-
-        @media (min-width: 768px) {
-            .dimden-panel:hover {
-                border-color: var(--sakura-main);
-                box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 183, 197, 0.15);
-                transform: translate(-2px, -2px);
-            }
-        }
-
-        #mouse-glow {
-            position: fixed;
-            width: 1000px;
-            height: 1000px;
-            background: radial-gradient(circle, var(--glow-color) 0%, transparent 70%);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: -1;
-            opacity: 0.3;
-            transform: translate(-50%, -50%);
-        }
-
-        .stars-container {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: -2;
-        }
-        
-        .star {
-            position: absolute;
-            background: white;
-            border-radius: 0;
-            opacity: 0;
-            animation: twinkle var(--duration) infinite ease-in-out;
-        }
-
-        @keyframes twinkle {
-            0%, 100% { opacity: 0; transform: scale(0.6); }
-            50% { opacity: var(--max-opacity); transform: scale(1.1); }
-        }
-
-        .text-shadow-hard {
-            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.8);
-        }
-
-        /* Ultrakill Overrides (applies when parent has .ultrakill-theme) */
-        body:has(.ultrakill-theme) {
-            --bg-color: #050000;
-            --sakura-main: #ef4444;
-            --border-color: rgba(239, 68, 68, 0.3);
-            --panel-bg: rgba(10, 0, 0, 0.9);
-            --glow-color: rgba(239, 68, 68, 0.1);
-        }
-        
-        .pixelated { image-rendering: pixelated; }
-    </style>
-<script type="importmap">
-{
-  "imports": {
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "react": "https://esm.sh/react@^19.2.3",
-    "@google/genai": "https://esm.sh/@google/genai@^1.37.0",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
-  }
-}
-</script>
-<link rel="stylesheet" href="/index.css">
 </head>
 <body>
-    <div class="scanlines"></div>
-    <div class="bg-system">
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="bg-system" aria-hidden="true">
         <div class="nebula-core">
-            <div class="nebula-blob" style="width: 90vw; height: 90vw; background: #ffb7c5; top: -15%; left: -10%;"></div>
-            <div class="nebula-blob" style="width: 80vw; height: 80vw; background: #7c3aed; bottom: -15%; right: -10%; animation-delay: -8s;"></div>
-            <div class="nebula-blob" style="width: 70vw; height: 70vw; background: #3b82f6; top: 30%; left: 30%; animation-delay: -20s;"></div>
-            <div class="nebula-blob" style="width: 60vw; height: 60vw; background: #ec4899; bottom: 20%; left: 10%; animation-delay: -35s; opacity: 0.5;"></div>
+            <div class="nebula-blob" style="width: 90vw; height: 90vw; top: -20%; left: -15%; background: radial-gradient(circle, rgba(255,183,197,0.85) 0%, rgba(255,183,197,0.28) 32%, transparent 66%);"></div>
+            <div class="nebula-blob" style="width: 80vw; height: 80vw; bottom: -20%; right: -15%; animation-delay: -8s; background: radial-gradient(circle, rgba(124,58,237,0.85) 0%, rgba(124,58,237,0.28) 32%, transparent 66%);"></div>
+            <div class="nebula-blob" style="width: 70vw; height: 70vw; top: 25%; left: 25%; animation-delay: -20s; background: radial-gradient(circle, rgba(59,130,246,0.75) 0%, rgba(59,130,246,0.22) 32%, transparent 66%);"></div>
+            <div class="nebula-blob" style="width: 60vw; height: 60vw; bottom: 15%; left: 8%; animation-delay: -35s; opacity: 0.6; background: radial-gradient(circle, rgba(236,72,153,0.8) 0%, rgba(236,72,153,0.22) 32%, transparent 66%);"></div>
         </div>
     </div>
-    
-    <canvas id="sakura-canvas"></canvas>
-    <div class="stars-container" id="stars-field"></div>
-    <div class="grid-layer" id="grid"></div>
-    <div id="mouse-glow"></div>
-    
+
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="grid-layer" id="grid" aria-hidden="true"></div>
+    <div id="mouse-glow" aria-hidden="true"></div>
+
     <div id="root"></div>
 
     <script>
-        const canvas = document.getElementById('sakura-canvas');
-        const ctx = canvas.getContext('2d');
+      (function () {
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d', { alpha: true });
+        if (!ctx) return;
+
         const glow = document.getElementById('mouse-glow');
         const grid = document.getElementById('grid');
-        const starsField = document.getElementById('stars-field');
 
-        let width, height, petals = [];
+        let width = 0;
+        let height = 0;
+        let petals = [];
+        let stars = [];
+        let rafId = 0;
+        let lastTime = 0;
+        let resizeTimer = 0;
 
-        const isUltrakill = () => document.body.querySelector('.ultrakill-theme') !== null;
+        let targetMouseX = 0;
+        let targetMouseY = 0;
+        let smoothMouseX = 0;
+        let smoothMouseY = 0;
+        let pointerX = -9999;
+        let pointerY = -9999;
+        let pointerDirty = false;
+        let pointerRaf = 0;
 
-        const initCanvas = () => {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-            petals = [];
-            for (let i = 0; i < 50; i++) {
-                petals.push({
-                    x: Math.random() * width,
-                    y: Math.random() * height,
-                    r: Math.random() * 4 + 2,
-                    s: Math.random() * 1.2 + 0.3,
-                    w: Math.random() * Math.PI,
-                    v: Math.random() * 0.02,
-                    colorIdx: i % 3
-                });
-            }
+        const SAKURA_COLORS = ['#ffb7c5', '#fff0f3', '#ffd1dc'];
+        const ULTRAKILL_COLORS = ['#ef4444', '#b91c1c', '#7f1d1d'];
+
+        let ukMode = document.body.classList.contains('ultrakill-active');
+        let perfOff = document.body.classList.contains('perf-off');
+
+        const initScene = () => {
+          width = canvas.width = window.innerWidth || document.documentElement.clientWidth || 1280;
+          height = canvas.height = window.innerHeight || document.documentElement.clientHeight || 720;
+
+          // Slightly fewer petals on compact viewports for identical density and lower cost
+          const petalCount = width < 768 ? 30 : 48;
+          const starCount = width < 768 ? 80 : 140;
+
+          petals = Array.from({ length: petalCount }, (_, i) => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 4 + 2,
+            s: Math.random() * 1.2 + 0.3,
+            w: Math.random() * Math.PI,
+            v: Math.random() * 0.02,
+            colorIdx: i % 3
+          }));
+
+          stars = Array.from({ length: starCount }, (_, i) => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            size: Math.floor(Math.random() * 2 + 1),
+            speed: Math.random() * 1.2 + 0.4,
+            phase: Math.random() * Math.PI * 2,
+            maxAlpha: Math.random() * 0.55 + 0.15,
+            pink: i % 8 === 0
+          }));
         };
 
-        const drawSakura = () => {
-            ctx.clearRect(0, 0, width, height);
-            const ukMode = isUltrakill();
-            
-            petals.forEach(p => {
-                ctx.save();
-                ctx.translate(p.x, p.y);
-                ctx.rotate(p.w);
-                
-                let color = p.colorIdx === 0 ? '#ffb7c5' : (p.colorIdx === 1 ? '#fff0f3' : '#ffd1dc');
-                if(ukMode) {
-                    color = p.colorIdx === 0 ? '#ef4444' : (p.colorIdx === 1 ? '#b91c1c' : '#7f1d1d');
-                }
-                
-                ctx.fillStyle = color;
-                ctx.globalAlpha = 0.6;
-                ctx.fillRect(-p.r/2, -p.r/2, p.r, p.r); // Minecraft blocky petal shape
-                ctx.restore();
-                
-                p.y += p.s * (ukMode ? 2.5 : 1);
-                p.x += Math.sin(p.w) * (ukMode ? 1.5 : 0.8);
-                p.w += p.v;
-                
+        const renderFrame = (now, animate) => {
+          ctx.clearRect(0, 0, width, height);
+          const dt = lastTime ? Math.min((now - lastTime) / 16.667, 3) : 1;
+          lastTime = now;
+
+          // Smooth parallax easing
+          smoothMouseX += (targetMouseX - smoothMouseX) * 0.08;
+          smoothMouseY += (targetMouseY - smoothMouseY) * 0.08;
+          const starOffsetX = smoothMouseX * -22;
+          const starOffsetY = smoothMouseY * -22;
+
+          // Draw twinkling pixel stars (replaces 150 CSS-animated DOM nodes)
+          const t = now * 0.001;
+          for (let i = 0; i < stars.length; i++) {
+            const st = stars[i];
+            const twinkle = 0.5 + 0.5 * Math.sin(t * st.speed + st.phase);
+            ctx.globalAlpha = twinkle * st.maxAlpha;
+            ctx.fillStyle = st.pink ? (ukMode ? '#ef4444' : '#ffb7c5') : '#ffffff';
+            ctx.fillRect(st.x + starOffsetX, st.y + starOffsetY, st.size, st.size);
+          }
+
+          // Draw blocky sakura petals grouped by color
+          const palette = ukMode ? ULTRAKILL_COLORS : SAKURA_COLORS;
+          ctx.globalAlpha = 0.6;
+          for (let c = 0; c < 3; c++) {
+            ctx.fillStyle = palette[c];
+            for (let i = c; i < petals.length; i += 3) {
+              const p = petals[i];
+              const cos = Math.cos(p.w);
+              const sin = Math.sin(p.w);
+              ctx.setTransform(cos, sin, -sin, cos, p.x, p.y);
+              ctx.fillRect(-p.r * 0.5, -p.r * 0.5, p.r, p.r);
+
+              if (animate) {
+                p.y += p.s * (ukMode ? 2.5 : 1) * dt;
+                p.x += sin * (ukMode ? 1.5 : 0.8) * dt;
+                p.w += p.v * dt;
                 if (p.y > height + 20) {
-                    p.y = -20;
-                    p.x = Math.random() * width;
+                  p.y = -20;
+                  p.x = Math.random() * width;
                 }
-            });
-            requestAnimationFrame(drawSakura);
-        };
-
-        const initStars = () => {
-            for (let i = 0; i < 150; i++) {
-                const star = document.createElement('div');
-                star.className = 'star';
-                const size = Math.floor(Math.random() * 3 + 1);
-                star.style.width = size + 'px';
-                star.style.height = size + 'px';
-                star.style.top = Math.random() * 100 + '%';
-                star.style.left = Math.random() * 100 + '%';
-                star.style.backgroundColor = i % 8 === 0 ? '#ffb7c5' : '#ffffff';
-                star.style.setProperty('--duration', (Math.random() * 5 + 3) + 's');
-                star.style.setProperty('--max-opacity', (Math.random() * 0.6 + 0.1));
-                star.style.animationDelay = (Math.random() * 15) + 's';
-                starsField.appendChild(star);
+              }
             }
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+          }
+          ctx.globalAlpha = 1;
         };
 
-        window.addEventListener('resize', initCanvas);
+        const tick = (now) => {
+          rafId = 0;
+          if (document.hidden || perfOff) return;
+          renderFrame(now, true);
+          rafId = window.requestAnimationFrame(tick);
+        };
+
+        const startLoop = () => {
+          if (document.hidden || perfOff) {
+            renderFrame(performance.now(), false);
+            return;
+          }
+          if (!rafId) {
+            lastTime = 0;
+            rafId = window.requestAnimationFrame(tick);
+          }
+        };
+
+        const stopLoop = () => {
+          if (rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        };
+
+        const flushPointer = () => {
+          pointerRaf = 0;
+          if (!pointerDirty || perfOff) return;
+          pointerDirty = false;
+          if (glow) {
+            glow.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0) translate(-50%, -50%)`;
+          }
+          if (grid) {
+            grid.style.transform = `translate3d(${targetMouseX * 36}px, ${targetMouseY * 36}px, 0)`;
+          }
+        };
+
         document.addEventListener('mousemove', (e) => {
-            const moveX = (e.clientX / window.innerWidth - 0.5);
-            const moveY = (e.clientY / window.innerHeight - 0.5);
-            glow.style.left = e.clientX + 'px';
-            glow.style.top = e.clientY + 'px';
-            grid.style.transform = `translate(${moveX * 45}px, ${moveY * 45}px)`;
-            starsField.style.transform = `translate(${moveX * -25}px, ${moveY * -25}px)`;
+          if (perfOff) return;
+          pointerX = e.clientX;
+          pointerY = e.clientY;
+          targetMouseX = e.clientX / (window.innerWidth || 1) - 0.5;
+          targetMouseY = e.clientY / (window.innerHeight || 1) - 0.5;
+          pointerDirty = true;
+          if (!pointerRaf) {
+            pointerRaf = window.requestAnimationFrame(flushPointer);
+          }
+        }, { passive: true });
+
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            initScene();
+            if (perfOff) renderFrame(performance.now(), false);
+          }, 120);
+        }, { passive: true });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) stopLoop();
+          else startLoop();
         });
 
-        initCanvas();
-        initStars();
-        drawSakura();
+        window.addEventListener('kitsuya:state', () => {
+          ukMode = document.body.classList.contains('ultrakill-active');
+          perfOff = document.body.classList.contains('perf-off');
+          if (perfOff) {
+            stopLoop();
+            renderFrame(performance.now(), false);
+          } else {
+            startLoop();
+          }
+        });
+
+        initScene();
+        startLoop();
+      })();
     </script>
     <script type="module" src="/index.tsx"></script>
 </body>

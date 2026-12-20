@@ -1,0 +1,167 @@
+@import "tailwindcss" source(none);
+@source "./index.html";
+@source "./App.tsx";
+@source "./MinecraftSkinViewer.tsx";
+
+@theme {
+  --font-pixel: "Press Start 2P", cursive;
+  --font-retro: "VT323", monospace;
+  --font-mono: "Inconsolata", monospace;
+
+  --color-sakura-200: #ffd1dc;
+  --color-sakura-300: #ffb7c5;
+  --color-sakura-400: #ff8da1;
+  --color-sakura-500: #ff6b8b;
+}
+
+:root {
+  --bg-color: #050204;
+  --text-color: #fff0f3;
+  --sakura-main: #ffb7c5;
+  --border-color: rgba(255, 183, 197, 0.12);
+  --glow-color: rgba(255, 183, 197, 0.12);
+}
+
+body.ultrakill-active {
+  --bg-color: #050000;
+  --sakura-main: #ef4444;
+  --border-color: rgba(239, 68, 68, 0.3);
+  --glow-color: rgba(239, 68, 68, 0.14);
+}
+
+html {
+  background-color: var(--bg-color);
+}
+
+body {
+  background: transparent;
+  color: var(--text-color);
+  font-family: "Inconsolata", monospace;
+  overflow-x: hidden;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Lightweight GPU-composited nebula background (replaces heavy blur(140px) + mix-blend-mode) */
+.bg-system {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #0d060a 0%, #050204 100%);
+  contain: strict;
+}
+
+body.ultrakill-active .bg-system {
+  background: radial-gradient(circle at 50% 50%, #160404 0%, #050000 100%);
+}
+
+.nebula-core {
+  position: absolute;
+  inset: -25%;
+  opacity: 0.25;
+}
+
+.nebula-blob {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  animation: nebula-float 50s infinite alternate ease-in-out;
+}
+
+@keyframes nebula-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(6%, 8%, 0) scale(1.1) rotate(12deg);
+  }
+  100% {
+    transform: translate3d(-8%, 4%, 0) scale(0.92) rotate(-8deg);
+  }
+}
+
+/* Combined Sakura petals + twinkling stars canvas */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.85;
+  contain: strict;
+}
+
+.grid-layer {
+  position: fixed;
+  inset: -10%;
+  background-image:
+    linear-gradient(var(--border-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+  background-size: 100px 100px;
+  z-index: -1;
+  opacity: 0.12;
+  mask-image: radial-gradient(circle at center, black, transparent 95%);
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  pointer-events: none;
+}
+
+/* CRT Scanline Effect */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.03) 50%);
+  background-size: 100% 4px;
+  pointer-events: none;
+  opacity: 0.2;
+  contain: strict;
+}
+
+#mouse-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 900px;
+  height: 900px;
+  background: radial-gradient(circle, var(--glow-color) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.32;
+  will-change: transform;
+  transform: translate3d(-9999px, -9999px, 0);
+}
+
+.text-shadow-hard {
+  text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.8);
+}
+
+.retro-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 128 128' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 128px 128px;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+}
+
+/* Pause background CSS animations when PerfFX is OFF or user prefers reduced motion */
+body.perf-off .nebula-blob,
+body.perf-off #mouse-glow {
+  animation: none !important;
+}
+
+body.perf-off #mouse-glow {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  #mouse-glow {
+    display: none;
+  }
+}

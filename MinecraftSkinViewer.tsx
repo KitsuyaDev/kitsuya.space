@@ -148,7 +148,7 @@ export const MinecraftSkinViewer: React.FC<MinecraftSkinViewerProps> = ({
         fov: 40,
         zoom: 0.72,
         enableControls: false,
-        pixelRatio: isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2),
+        pixelRatio: isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.5),
         renderPaused: isSoftwareGl,
       });
     } catch {
@@ -207,6 +207,7 @@ export const MinecraftSkinViewer: React.FC<MinecraftSkinViewerProps> = ({
     let renderFrameId = 0;
     let renderBusy = false;
     let renderDirty = false;
+    let inViewport = true;
 
     const afterDraw = (cb: () => void) => {
       const gl = viewer.renderer.getContext() as WebGL2RenderingContext;
@@ -252,10 +253,22 @@ export const MinecraftSkinViewer: React.FC<MinecraftSkinViewerProps> = ({
     };
     requestRenderRef.current = requestRender;
 
-    const onControlsChange = () => {
-      if (isSoftwareGl) requestRender();
+    const syncPauseState = () => {
+      if (viewer.disposed || isSoftwareGl) return;
+      viewer.renderPaused = document.hidden || !inViewport;
     };
-    viewer.controls.addEventListener('change', onControlsChange);
+
+    const onVisibilityChange = () => syncPauseState();
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        inViewport = entries.some((entry) => entry.isIntersecting);
+        syncPauseState();
+      },
+      { threshold: 0.01 }
+    );
+    io.observe(mount);
 
     const ro = new ResizeObserver((entries) => {
       const entry = entries[0];
@@ -272,10 +285,11 @@ export const MinecraftSkinViewer: React.FC<MinecraftSkinViewerProps> = ({
     if (isSoftwareGl) requestRender();
 
     return () => {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      io.disconnect();
       ro.disconnect();
       window.cancelAnimationFrame(renderFrameId);
       window.clearTimeout(renderFrameId);
-      viewer.controls.removeEventListener('change', onControlsChange);
       requestRenderRef.current = null;
       viewer.dispose();
       viewerRef.current = null;
@@ -334,6 +348,7 @@ export const MinecraftSkinViewer: React.FC<MinecraftSkinViewerProps> = ({
           src={`https://crafthead.net/body/${encodeURIComponent(username)}`}
           alt={`${username} Minecraft skin`}
           referrerPolicy="no-referrer"
+          decoding="async"
           className="w-full h-full object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.65)]"
           style={{ imageRendering: 'pixelated' }}
         />
