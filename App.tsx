@@ -9,6 +9,7 @@ import { Github, Sparkles, Activity,
 } from 'lucide-react';
 import { db } from './firebase';
 import { doc, onSnapshot, setDoc, serverTimestamp } from 'firebase/firestore';
+import { MinecraftSkinViewer } from './MinecraftSkinViewer';
 
 const LANYARD_USER_ID = '811980224711098478';
 
@@ -469,7 +470,7 @@ const App: React.FC = () => {
       >
         {/* Header Hero */}
         <RetroPanel isUltrakill={isUltrakillMode} className="p-0 mb-6">
-          <div className={`p-3 border-b-[4px] flex items-center justify-between ${isUltrakillMode ? 'bg-red-900/30 border-red-950' : 'bg-black/50 border-black'}`}>
+          <div className={`px-3 py-2 border-b-[4px] flex items-center justify-between ${isUltrakillMode ? 'bg-red-900/30 border-red-950' : 'bg-black/50 border-black'}`}>
             <h3 className="font-mono text-[10px] opacity-70 uppercase tracking-widest flex items-center gap-2 font-bold text-shadow-hard">
               {isUltrakillMode ? <ShieldAlert size={12} className="text-red-500" /> : <Coffee size={12} className="text-sakura-400" />}
               {isUltrakillMode ? 'ULTRAKILL_SESSION.v1' : 'user_identity.init()'}
@@ -477,10 +478,10 @@ const App: React.FC = () => {
             <Layout size={12} className="text-white/40" />
           </div>
           
-          <div className="p-8 md:p-12 relative overflow-hidden flex flex-col items-center sm:items-start text-center sm:text-left gap-8">
-            <div className="flex flex-col sm:flex-row items-center gap-8 relative z-10 w-full">
+          <div className="px-6 py-5 md:px-8 md:py-6 relative overflow-hidden flex flex-col items-center sm:items-start text-center sm:text-left gap-5">
+            <div className="flex flex-col sm:flex-row items-center gap-5 md:gap-6 relative z-10 w-full">
               <div 
-                className={`relative w-32 h-32 md:w-36 md:h-36 transition-all duration-300 hover:scale-105 hover:-translate-y-2 hover:rotate-3 cursor-crosshair shrink-0 rounded-full border-[4px] overflow-hidden ${isUltrakillMode ? 'border-red-500 shadow-[0_0_25px_rgba(239,68,68,0.6)]' : 'border-sakura-400 shadow-[0_0_25px_rgba(255,183,197,0.8)]'}`}
+                className={`relative w-24 h-24 md:w-28 md:h-28 transition-all duration-300 hover:scale-105 hover:-translate-y-2 hover:rotate-3 cursor-crosshair shrink-0 rounded-full border-[4px] overflow-hidden ${isUltrakillMode ? 'border-red-500 shadow-[0_0_25px_rgba(239,68,68,0.6)]' : 'border-sakura-400 shadow-[0_0_25px_rgba(255,183,197,0.8)]'}`}
                 onMouseEnter={() => playSound('hover')}
               >
                  <img src="https://cdn.modrinth.com/data/1pGHhzz2/ffc308a879d380f938987cd4e14f6d9b4e54b677_96.webp" 
@@ -488,8 +489,8 @@ const App: React.FC = () => {
               </div>
               
               <div onClick={handleHeaderClick} className="cursor-pointer select-none flex-1 w-full">
-                <div className="flex flex-col gap-3 items-center sm:items-start">
-                  <h1 className={`font-pixel text-shadow-hard text-2xl sm:text-3xl md:text-5xl leading-relaxed tracking-tight flex items-center justify-center sm:justify-start gap-4 ${isUltrakillMode ? 'text-red-500' : 'text-white'}`}>
+                <div className="flex flex-col gap-2 items-center sm:items-start">
+                  <h1 className={`font-pixel text-shadow-hard text-2xl sm:text-3xl md:text-5xl leading-tight tracking-tight flex items-center justify-center sm:justify-start gap-4 ${isUltrakillMode ? 'text-red-500' : 'text-white'}`}>
                     {isUltrakillMode ? 'ULTRA_KIT' : 'KITSUYA.DEV'}
                     {(headerClicks >= 10 || isUltrakillMode) && <Trophy size={32} fill="#eab308" className="text-yellow-400 animate-bounce drop-shadow-[4px_4px_0px_rgba(0,0,0,1)]" />}
                   </h1>
@@ -640,8 +641,15 @@ const App: React.FC = () => {
               rightIcon={<ShieldCheck size={16} className="text-white/30" />}
             >
               <div className="p-6 flex flex-col md:flex-row gap-5 items-center md:items-start">
-                <div className={`w-20 h-20 md:w-24 md:h-24 overflow-hidden shrink-0 ${isUltrakillMode ? 'shadow-[4px_4px_0px_rgba(239,68,68,0.5)]' : 'shadow-[4px_4px_0px_rgba(0,0,0,0.8)]'}`}>
-                  <img src="https://avatars.githubusercontent.com/u/132858781?s=200&v=4" className={`w-full h-full object-cover ${isUltrakillMode ? 'grayscale saturate-200' : ''}`} alt="Pyro" />
+                <div className="flex flex-col items-center shrink-0 gap-2 md:w-24">
+                  <div className={`w-20 h-20 md:w-24 md:h-24 overflow-hidden shrink-0 ${isUltrakillMode ? 'shadow-[4px_4px_0px_rgba(239,68,68,0.5)]' : 'shadow-[4px_4px_0px_rgba(0,0,0,0.8)]'}`}>
+                    <img src="https://avatars.githubusercontent.com/u/132858781?s=200&v=4" className={`w-full h-full object-cover ${isUltrakillMode ? 'grayscale saturate-200' : ''}`} alt="Pyro" />
+                  </div>
+                  <MinecraftSkinViewer
+                    username="Kitzuya"
+                    isUltrakill={isUltrakillMode}
+                    className="hidden md:block w-[112px] h-[142px] -mx-2"
+                  />
                 </div>
                 <div className="flex-1 text-center md:text-left flex flex-col items-center md:items-start gap-3">
                   <div>
